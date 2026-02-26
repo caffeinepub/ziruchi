@@ -1,0 +1,322 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "ZIRUCHI Premium Perfume Brand App – Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-6",
+      "summary": "Build the Home Screen with hero banner, tagline, CTAs, and four collection sections",
+      "acceptanceCriteria": [
+        "Hero banner displays the exact tagline text",
+        "Both CTA buttons are present and functional",
+        "All four collection sections render with real product data from backend",
+        "No contact information is visible on the screen"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Home.tsx",
+          "operation": "create",
+          "description": "Create Home page component. Render full-width hero banner using the generated hero-banner.dim_1200x600.png asset from frontend/public/assets/generated/hero-banner.dim_1200x600.png with tagline 'ZIRUCHI – A Signature That Speaks Without Words'. Include 'Shop Now' button (navigates to /shop) and 'Explore Fragrances' button (scrolls to collections). Below hero, render four horizontal scrollable sections: Best Sellers, Luxury Collection, Attars & Alcohol-Free, and New Launches. Each section fetches products from backend filtered by isFeaturedCollection, isLimitedEdition, or category tags. Use ProductCard component for each item. Apply dark luxury theme styling with serif headings."
+        },
+        {
+          "path": "frontend/src/components/ProductCard.tsx",
+          "operation": "create",
+          "description": "Create ProductCard component. Display product bottle image (from generated assets using frontend/public/assets/generated/product-*.dim_600x600.png), product name, fragrance type badge, longevity indicator (e.g. '8 hrs'), price in ₹, and 'Add to Cart' button. On click, navigate to product detail page. Apply gold border glow on hover. Use dark card background #151515 with gold accent #C9A84C."
+        },
+        {
+          "path": "frontend/src/hooks/useProducts.ts",
+          "operation": "create",
+          "description": "Create useProducts hook using @tanstack/react-query. Implement queries: useAllProducts (calls getAllProducts), useFeaturedProducts (calls getFeaturedProducts), useProductsByCategory (calls getProductsByCategory with category param), useProduct (calls getProduct with productId). Return query state including data, isLoading, error. Use the actor from useActor hook."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Build the Product Listing Screen with premium grid, filters, and Add to Cart functionality",
+      "acceptanceCriteria": [
+        "Products are rendered in a two-column grid layout",
+        "All required fields (name, type, longevity, price, image) are visible per card",
+        "Filter tabs correctly filter the displayed product list",
+        "Add to Cart button triggers cart update without navigating away"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Shop.tsx",
+          "operation": "create",
+          "description": "Create Shop page component. Display products in a premium two-column grid using ProductCard components. Include top filter bar with tabs: All, Best Sellers, Luxury, Attars, New Launches, Body Mist. Clicking a tab filters products by category or featured flags using useProductsByCategory and useFeaturedProducts hooks. Each ProductCard shows generated bottle image from frontend/public/assets/generated/, name, fragrance type badge, longevity, price in ₹, and Add to Cart button. Clicking card navigates to /product/:id. Use dark background #0A0A0A with gold accents."
+        },
+        {
+          "path": "frontend/src/hooks/useCart.ts",
+          "operation": "create",
+          "description": "Create useCart hook. Implement queries and mutations: useGetCart (calls getCart), useAddToCart (calls addToCart with productId and quantity), useRemoveFromCart (calls removeFromCart with productId). Use @tanstack/react-query with mutations that invalidate cart query on success. Return cart data, item count, and mutation functions. Ensure user is authenticated before calling cart functions."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Build the Product Detail Page with full product information, reviews, and wishlist toggle",
+      "acceptanceCriteria": [
+        "All fragrance note categories are displayed as styled tags",
+        "Quantity stepper correctly adjusts the quantity before adding to cart",
+        "Buy Now navigates directly to checkout with the item pre-filled",
+        "Reviews section renders all reviews with average rating and star display",
+        "Wishlist toggle persists to backend for authenticated users"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ProductDetail.tsx",
+          "operation": "create",
+          "description": "Create ProductDetail page component. Fetch product by ID using useProduct hook. Display large product bottle image from frontend/public/assets/generated/product-*.dim_600x600.png, product name, fragrance type, longevity in hours, usage tags (Daily/Party/Office/Gifting) as pills, fragrance notes breakdown (Top Notes, Heart Notes, Base Notes) as styled pill tags using #C9A84C gold, price in ₹, quantity stepper (+/- buttons), 'Add to Cart' and 'Buy Now' buttons. Include 'Add to Wishlist' icon button in header that calls useWishlist hook. Below, render reviews section using useProductReviews hook showing star ratings, reviewer name, comment, and date. Use dark surface #151515 for cards."
+        },
+        {
+          "path": "frontend/src/hooks/useReviews.ts",
+          "operation": "create",
+          "description": "Create useReviews hook. Implement queries: useProductReviews (calls getProductReviews and getProductAverageRating with productId), useHasUserReviewed (calls hasUserReviewedProduct with productId), and mutation useSubmitReview (calls submitReview with productId, rating 1-5, comment). Use @tanstack/react-query and invalidate reviews query on successful submission. Return reviews array, average rating, and submit function."
+        },
+        {
+          "path": "frontend/src/hooks/useWishlist.ts",
+          "operation": "create",
+          "description": "Create useWishlist hook. Implement mutations: useAddToWishlist (calls addToWishlist with productId), useRemoveFromWishlist (calls removeFromWishlist with productId). Fetch wishlist from useGetCallerUserProfile. Use @tanstack/react-query and invalidate profile query on success. Return wishlist array and mutation functions. Require authentication."
+        },
+        {
+          "path": "frontend/src/components/QuantityStepper.tsx",
+          "operation": "create",
+          "description": "Create QuantityStepper component. Accept quantity state and onChange callback. Render minus button, quantity display, and plus button. Minimum quantity is 1. Apply gold gradient button style for +/- buttons. Use Inter font for numbers."
+        },
+        {
+          "path": "frontend/src/components/ReviewCard.tsx",
+          "operation": "create",
+          "description": "Create ReviewCard component. Display star rating (1-5 filled gold stars using #C9A84C), reviewer name (fetch from user profile if available, else show 'Anonymous'), comment text, and formatted date. Use dark card background #151515 with light text #E8D5A3."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Build the Cart and Checkout flow with coupon validation, payment method selection, and order confirmation",
+      "acceptanceCriteria": [
+        "Cart displays correct line totals and grand total in ₹",
+        "Coupon code field applies valid discounts and shows error for invalid codes",
+        "All four payment method options are rendered and selectable",
+        "Order confirmation screen shows the order ID returned from backend",
+        "Empty cart state is handled with a friendly message and Shop CTA"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Cart.tsx",
+          "operation": "create",
+          "description": "Create Cart page component. Fetch cart using useGetCart. Display itemized list with product name, quantity (editable via QuantityStepper), unit price, and line total in ₹. Show subtotal, discount, and grand total. Include coupon code input field with Apply button that calls useApplyCoupon hook. Show error toast for invalid coupons. Render 'Proceed to Checkout' button (navigates to /checkout). Handle empty cart state with friendly message 'Your cart is empty' and 'Shop Now' CTA button linking to /shop. Use dark background with gold accents."
+        },
+        {
+          "path": "frontend/src/pages/Checkout.tsx",
+          "operation": "create",
+          "description": "Create Checkout page component. Display delivery address selection using saved addresses from user profile (fetched via useGetCallerUserProfile) or new address form with input fields. Render payment method selector with four styled radio cards: UPI, Debit Card, Credit Card, Net Banking. Show order summary with items, subtotal, discount, and total. Include 'Place Order' button that calls usePlaceOrder mutation. On success, navigate to /order-confirmation/:orderId. Require authentication. Use dark surface cards #151515 with gold selection highlights."
+        },
+        {
+          "path": "frontend/src/pages/OrderConfirmation.tsx",
+          "operation": "create",
+          "description": "Create OrderConfirmation page component. Fetch order by ID from URL params using useOrder hook. Display order ID, items summary (name, quantity, price), total paid in ₹, payment method, and estimated delivery message ('Your order will be delivered in 5-7 business days'). Include 'Continue Shopping' button linking to /shop. Use celebration styling with gold accents and success iconography."
+        },
+        {
+          "path": "frontend/src/hooks/useOrders.ts",
+          "operation": "create",
+          "description": "Create useOrders hook. Implement queries: useMyOrders (calls getMyOrders), useOrder (calls getOrder with orderId). Implement mutation usePlaceOrder (calls placeOrder with items, totalAmount, couponApplied, discountAmount, paymentMethod). Use @tanstack/react-query and invalidate orders and cart queries on successful order placement. Return orders array, order detail, and place order function."
+        },
+        {
+          "path": "frontend/src/hooks/useCoupons.ts",
+          "operation": "create",
+          "description": "Create useCoupons hook. Implement useApplyCoupon mutation that calls applyCoupon with totalAmount and couponCode. Return discounted amount or error. Use @tanstack/react-query. Handle validation errors gracefully."
+        },
+        {
+          "path": "frontend/src/components/PaymentMethodSelector.tsx",
+          "operation": "create",
+          "description": "Create PaymentMethodSelector component. Render four styled radio card options: UPI, Debit Card, Credit Card, Net Banking. Each card shows an icon and label. Apply gold border #C9A84C to selected option. Accept selected state and onChange callback. Use dark card background #151515."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Build the User Account section with login, profile, order history, wishlist, addresses, and loyalty points",
+      "acceptanceCriteria": [
+        "Unauthenticated users see a login prompt; authenticated users see the dashboard",
+        "Order history lists all past orders with correct status labels",
+        "Wishlist items can be removed or added to cart directly",
+        "Loyalty points balance is fetched from backend and displayed with tier progress"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Account.tsx",
+          "operation": "create",
+          "description": "Create Account page component. Use the authorization component's authentication pattern: check useInternetIdentity for identity. If not authenticated, show login prompt with Internet Identity button. If authenticated, fetch user profile using useGetCallerUserProfile. If profile is null, show ProfileSetupModal (name input). Once profile exists, render Account Dashboard with tabs: Profile, Order History, Wishlist, Saved Addresses, Loyalty Points. Profile tab shows name with edit form. Order History tab uses useMyOrders to list past orders with status badge (Pending/Processing/Shipped/Delivered/Cancelled) and expandable detail. Wishlist tab shows grid of wishlisted products with Remove and Add to Cart buttons. Saved Addresses tab lists addresses with add/edit/delete actions. Loyalty Points section displays balance fetched from profile with progress indicator toward next reward tier (e.g. every 100 points = tier). Use dark luxury theme. Verify the authorization component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/ProfileSetupModal.tsx",
+          "operation": "create",
+          "description": "Create ProfileSetupModal component following the authorization component's profile setup pattern. Show modal with name input field when user profile is null. On submit, call saveCallerUserProfile mutation with UserProfile containing the name. Prevent modal flash by checking isFetched from useGetCallerUserProfile before showing. Close modal on successful save. Use dark modal background with gold CTA button."
+        },
+        {
+          "path": "frontend/src/hooks/useUserProfile.ts",
+          "operation": "create",
+          "description": "Create useUserProfile hook following the authorization component's profile management pattern. Implement useGetCallerUserProfile query (calls getCallerUserProfile) with proper loading states to prevent modal flash. Implement useSaveCallerUserProfile mutation (calls saveCallerUserProfile with UserProfile). Implement useUpdateUserName mutation (calls updateUserName). Implement useAddAddress and useRemoveAddress mutations (call addAddress and removeAddress). Use @tanstack/react-query and invalidate profile query on mutations. Return profile data, loading states with isFetched flag, and mutation functions. Verify the authorization component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/OrderHistoryItem.tsx",
+          "operation": "create",
+          "description": "Create OrderHistoryItem component. Display order ID, created date, total amount in ₹, status badge with color coding (Pending=amber, Processing=blue, Shipped=purple, Delivered=green, Cancelled=red), and expandable detail section showing line items. Use dark card #151515 with gold accents."
+        },
+        {
+          "path": "frontend/src/components/WishlistCard.tsx",
+          "operation": "create",
+          "description": "Create WishlistCard component. Display product image from generated assets, name, price in ₹, Remove button (calls useRemoveFromWishlist), and Add to Cart button (calls useAddToCart with quantity 1). Use ProductCard styling with additional Remove icon button."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Build Special Features screens: Limited Edition Drops, Festival Combos, Fragrance Quiz, and Subscription",
+      "acceptanceCriteria": [
+        "Limited edition products are visually distinguished with a badge",
+        "Quiz completes in 4–5 steps and maps to a real product recommendation",
+        "Subscription toggle persists to backend and reflects current status",
+        "Festival combo packs section is visually distinct from regular listings"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/LimitedEdition.tsx",
+          "operation": "create",
+          "description": "Create LimitedEdition page component. Fetch products with isLimitedEdition=true using useAllProducts and filter. Display in premium grid with ProductCard components. Add countdown-style badge 'LIMITED EDITION' and urgency copy 'Only a few left in stock!'. Use dark background with gold urgency styling."
+        },
+        {
+          "path": "frontend/src/pages/FestivalCombos.tsx",
+          "operation": "create",
+          "description": "Create FestivalCombos page component. Fetch products with category=comboPack using useProductsByCategory. Display combo products using the generated product-combo.dim_600x600.png image from frontend/public/assets/generated/product-combo.dim_600x600.png. Add festival theme styling with decorative divider image (divider-gold.dim_800x40.png from frontend/public/assets/generated/divider-gold.dim_800x40.png). Show special combo pricing in ₹. Use festive color accents over dark background."
+        },
+        {
+          "path": "frontend/src/pages/FragranceQuiz.tsx",
+          "operation": "create",
+          "description": "Create FragranceQuiz page component. Implement multi-step quiz with 4–5 questions: (1) Preferred mood (Energetic/Romantic/Sophisticated/Fresh), (2) Occasion (Daily/Party/Office/Gifting), (3) Preferred intensity (Light/Medium/Strong), (4) Preferred note family (Floral/Woody/Citrus/Spicy/Oriental). Map answers to a scoring system that recommends a product from the catalog. Show 'Your Signature Scent' result card with recommended product image, name, description, and 'Shop Now' button. Use stepper UI with gold progress indicator and dark cards."
+        },
+        {
+          "path": "frontend/src/pages/Subscription.tsx",
+          "operation": "create",
+          "description": "Create Subscription page component. Fetch subscription status from user profile using useGetCallerUserProfile (subscriptionActive field). Display benefits: exclusive discounts, early access to drops, monthly delivery. Include toggle button to activate or cancel subscription using useToggleSubscription hook. Show current status ('Active' or 'Inactive'). Require authentication. Use dark luxury theme with gold CTA buttons."
+        },
+        {
+          "path": "frontend/src/hooks/useSubscription.ts",
+          "operation": "create",
+          "description": "Create useSubscription hook. Implement useToggleSubscription mutation that calls toggleSubscription. Returns new subscription status boolean. Use @tanstack/react-query and invalidate profile query on success. Require authenticated actor."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Build the Admin Dashboard with product management, order tracking, and inventory screens",
+      "acceptanceCriteria": [
+        "Admin dashboard is only rendered for the admin principal; non-admins are redirected",
+        "Product edits and deletions reflect immediately after backend call",
+        "Order status can be updated per row and persists",
+        "Low-stock rows (< 10 units) are visually highlighted"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Admin.tsx",
+          "operation": "create",
+          "description": "Create Admin page component following the authorization component's admin access pattern. Use useIsCallerAdmin hook to check admin status. If not admin, show AccessDeniedScreen component and redirect to home. If admin, render admin dashboard with navigation tabs: Product Management, Order Tracking, Inventory. Product Management tab displays table of all products with edit (opens modal with form for price, stock, name, notes, category) and delete actions using useAdminProducts hook. Include 'Add Product' button that opens creation form. Order Tracking tab shows filterable table of all orders with status update dropdown per row (Pending/Processing/Shipped/Delivered/Cancelled) using useAdminOrders hook. Inventory tab displays table with product name and current stock using useInventory hook, with amber highlight when stock < 10. Use dark admin theme with gold accents. Verify the authorization component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useAdminProducts.ts",
+          "operation": "create",
+          "description": "Create useAdminProducts hook. Implement useCreateProduct mutation (calls createProduct), useUpdateProduct mutation (calls updateProduct with productId and UpdateProductArgs), useDeleteProduct mutation (calls deleteProduct). Use @tanstack/react-query and invalidate products queries on success. Require admin authentication. Handle authorization errors gracefully."
+        },
+        {
+          "path": "frontend/src/hooks/useAdminOrders.ts",
+          "operation": "create",
+          "description": "Create useAdminOrders hook. Implement useAllOrders query (calls getAllOrders), useOrdersByStatus query (calls getOrdersByStatus with status filter), useUpdateOrderStatus mutation (calls updateOrderStatus with orderId and newStatus). Use @tanstack/react-query and invalidate orders queries on status update. Require admin authentication."
+        },
+        {
+          "path": "frontend/src/hooks/useInventory.ts",
+          "operation": "create",
+          "description": "Create useInventory hook. Implement useInventorySummary query that calls getInventorySummary. Returns array of InventoryItem with productId, productName, currentStock. Use @tanstack/react-query. Require admin authentication."
+        },
+        {
+          "path": "frontend/src/hooks/useIsCallerAdmin.ts",
+          "operation": "create",
+          "description": "Create useIsCallerAdmin hook following the authorization component's admin check pattern. Implement query that calls isCallerAdmin. Returns boolean indicating admin status. Use @tanstack/react-query with proper actor dependency checks. Use this hook to guard admin-only routes and components. Verify the authorization component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/AccessDeniedScreen.tsx",
+          "operation": "create",
+          "description": "Create AccessDeniedScreen component following the authorization component's error handling pattern. Display 'Access Denied' message, explanation that the page is restricted to administrators, and 'Return Home' button. Use dark background with gold accents for CTA. Verify the authorization component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/ProductFormModal.tsx",
+          "operation": "create",
+          "description": "Create ProductFormModal component. Render modal form with inputs for: name (text), category (select: eauDeParfum/eauDeToilette/luxuryAttar/bodyMist/comboPack), fragranceType (select: floral/woody/citrus/spicy/oriental/fresh/fruity/musk/herbal/gourmand), longevity (text, e.g. '8 hrs'), usageTags (multi-select: Daily/Party/Office/Gifting), topNotes (text array input), heartNotes (text array input), baseNotes (text array input), price (number in ₹, convert to paise internally), stock (number), isLimitedEdition (checkbox), isFeaturedCollection (checkbox). Accept mode prop ('create' or 'edit') and initial product data for edit mode. On submit, call useCreateProduct or useUpdateProduct. Use dark modal with gold submit button."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Apply dark luxury visual theme consistently with color palette, typography, animations, and mobile navigation",
+      "acceptanceCriteria": [
+        "All screens use the defined dark background and gold accent colors",
+        "Playfair Display font is applied to all headings",
+        "Bottom navigation bar is present and functional on all main screens",
+        "Cart icon in the bottom nav shows the current item count badge",
+        "Gold gradient style is applied to all primary CTA buttons"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update global styles. Import Google Fonts for Playfair Display (serif) and Inter (sans-serif). Define CSS custom properties for color palette: --bg-primary: #0A0A0A, --bg-surface: #151515, --gold-accent: #C9A84C, --text-light: #E8D5A3, --brown-secondary: #3B2314. Apply Playfair Display to h1, h2, h3, h4, h5, h6. Apply Inter to body text. Add gold gradient button class .btn-gold with linear-gradient background. Add hover glow effect for product cards using box-shadow with gold color. Define fade-in animation keyframes for page transitions."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind config. Add custom colors: bgPrimary: '#0A0A0A', bgSurface: '#151515', goldAccent: '#C9A84C', textLight: '#E8D5A3', brownSecondary: '#3B2314'. Add fontFamily: playfair: ['Playfair Display', 'serif'], inter: ['Inter', 'sans-serif']. Extend boxShadow with goldGlow preset. Ensure mobile-first breakpoints are configured."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create Layout component. Wrap all pages with consistent structure: top header with ZIRUCHI logo (ziruchi-logo.dim_400x120.png from frontend/public/assets/generated/ziruchi-logo.dim_400x120.png) on left and login button on right, main content area, and bottom navigation bar. Bottom nav includes five icons: Home (navigate to /), Shop (navigate to /shop), Cart (navigate to /cart, show item count badge using cart query), Wishlist (navigate to /account with wishlist tab), Account (navigate to /account). Use dark background #0A0A0A with gold active state for nav icons. Apply fade-in animation to page transitions."
+        },
+        {
+          "path": "frontend/src/components/BottomNav.tsx",
+          "operation": "create",
+          "description": "Create BottomNav component. Render fixed bottom navigation bar with five icon buttons: Home, Shop, Cart (with badge showing cart item count from useGetCart), Wishlist, Account. Use gold accent #C9A84C for active route. Icons should be clear and large enough for mobile tap targets (min 44x44px). Use dark background #151515 with subtle top border."
+        },
+        {
+          "path": "frontend/src/components/Header.tsx",
+          "operation": "create",
+          "description": "Create Header component. Render top header bar with ZIRUCHI logo (ziruchi-logo.dim_400x120.png from frontend/public/assets/generated/ziruchi-logo.dim_400x120.png) on left linking to home, and LoginButton component on right. Use sticky positioning, dark background #0A0A0A with subtle bottom border. Apply Playfair Display font to logo text if text fallback is needed."
+        },
+        {
+          "path": "frontend/src/components/LoginButton.tsx",
+          "operation": "create",
+          "description": "Create LoginButton component following the authorization component's login pattern. Use useInternetIdentity hook. Show 'Login' button when not authenticated, 'Logout' button when authenticated, and 'Logging in...' during login. On logout, clear query cache using queryClient.clear(). Handle authentication errors gracefully. Use gold gradient button style (.btn-gold). Verify the authorization component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Wire generated static image assets throughout the app for hero, products, and branding",
+      "acceptanceCriteria": [
+        "Hero banner image is displayed on the Home Screen",
+        "Each product card and detail page shows its corresponding bottle image",
+        "ZIRUCHI logo appears in the app header/navigation"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/utils/productImages.ts",
+          "operation": "create",
+          "description": "Create productImages utility module. Export function getProductImage(category: ProductCategory) that maps category enum to corresponding generated image filename: eauDeParfum -> 'frontend/public/assets/generated/product-edp.dim_600x600.png', eauDeToilette -> 'frontend/public/assets/generated/product-edt.dim_600x600.png', luxuryAttar -> 'frontend/public/assets/generated/product-attar.dim_600x600.png', bodyMist -> 'frontend/public/assets/generated/product-bodymist.dim_600x600.png', comboPack -> 'frontend/public/assets/generated/product-combo.dim_600x600.png'. Return the workspace file path as a string for use in img src attributes."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Update App component to wrap all routes with Layout component. Define routes: / (Home), /shop (Shop), /product/:id (ProductDetail), /cart (Cart), /checkout (Checkout), /order-confirmation/:orderId (OrderConfirmation), /account (Account), /limited-edition (LimitedEdition), /festival-combos (FestivalCombos), /quiz (FragranceQuiz), /subscription (Subscription), /admin (Admin). Use React Router v6. Apply fade-in page transition animation class to route transitions."
+        }
+      ]
+    }
+  ]
+}

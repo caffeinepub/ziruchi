@@ -1,0 +1,12 @@
+{
+  "frontend/src/pages/Cart.tsx": "Cart page showing cart items with quantity steppers, coupon application, order summary, and checkout navigation. Stores coupon/discount data in sessionStorage before navigating to checkout.",
+  "frontend/src/pages/Checkout.tsx": "Checkout page with delivery address management, payment method selection, order summary, and place order functionality. Reads coupon/discount from sessionStorage set by Cart page.",
+  "frontend/src/pages/OrderConfirmation.tsx": "Order confirmation page showing order ID, items, total paid, payment method, status, and estimated delivery message after a successful order placement.",
+  "frontend/src/pages/Account.tsx": "User account dashboard with tabs for Profile, Order History, Wishlist, Saved Addresses, and Loyalty Points. Shows login prompt for unauthenticated users and profile setup modal for new users.",
+  "frontend/src/pages/LimitedEdition.tsx": "Limited edition products page displaying products flagged as isLimitedEdition with urgency messaging and LIMITED badges.",
+  "frontend/src/pages/FestivalCombos.tsx": "Festival combo packs page showing combo products with festive theme, occasion categories, and gifting benefits section.",
+  "frontend/src/pages/FragranceQuiz.tsx": "Multi-step fragrance recommendation quiz with 4 questions about mood, occasion, intensity, and notes that maps answers to a recommended product from the catalog.",
+  "frontend/src/pages/Subscription.tsx": "Subscription management page allowing authenticated users to toggle monthly fragrance delivery subscription with benefits display and how-it-works section.",
+  "frontend/src/pages/Admin.tsx": "Admin dashboard with three tabs: Product Management (CRUD), Order Tracking (status updates), and Inventory (low-stock highlighting). Protected by admin role check.",
+  "frontend/src/App.tsx": "Main app component with TanStack Router setup defining all 12 routes wrapped in Layout with Toaster."
+}

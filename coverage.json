@@ -1,0 +1,335 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-26T17:43:36.692Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 14,
+    "implemented": 9,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Implement the backend data models and actor for the ZIRUCHI app. Define stable types for: Product (id, name, category, fragranceType, longevity, usageTags, topNotes, heartNotes, baseNotes, price in Nat representing paise, stock, isLimitedEdition, isFeaturedCollection), Order (id, userId, items, totalAmount, couponApplied, discountAmount, paymentMethod, status, createdAt), Review (id, productId, userId, rating 1–5, comment, createdAt), User (id, principal, name, email, savedAddresses, wishlist, loyaltyPoints, subscriptionActive), Coupon (code, discountPercent, expiryTimestamp). Seed the backend with at least 12 sample products spanning the categories: Eau de Parfum (₹999), Eau de Toilette (₹699), Luxury Attar (₹1,299), Body Mist (₹499), Premium Combo Pack (₹1,999). Expose query and update functions for all CRUD operations on these types.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-10",
+        "summary": "Build the User Account section. Include: Login/Register screen using Internet Identity (via the existing useInternetIdentity hook). After login, show an Account Dashboard with tabs or sections for: Profile (name, edit form), Order History (list of past orders with status badge and expandable detail), Wishlist (grid of wishlisted products with remove and Add to Cart actions), Saved Addresses (list with add/edit/delete), and Loyalty Points balance with a progress indicator toward the next reward tier.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/Account.tsx",
+          "frontend/src/components/ProfileSetupModal.tsx",
+          "frontend/src/hooks/useUserProfile.ts",
+          "frontend/src/components/OrderHistoryItem.tsx",
+          "frontend/src/components/WishlistCard.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/Account.tsx",
+          "frontend/src/components/ProfileSetupModal.tsx",
+          "frontend/src/components/OrderHistoryItem.tsx"
+        ]
+      },
+      {
+        "id": "REQ-11",
+        "summary": "Build the Special Features screens. (1) Limited Edition Drops: a dedicated section/page showing products flagged as isLimitedEdition with a countdown-style badge and urgency copy. (2) Festival Combo Packs: a section/page showing combo pack products with festival theme styling. (3) Fragrance Recommendation Quiz: a multi-step quiz (4–5 questions about mood, occasion, preferred intensity, preferred note family) that maps answers to a recommended product from the catalog and shows a 'Your Signature Scent' result card. (4) Subscription Delivery: a subscription page where users can activate or cancel monthly perfume subscription, showing benefits (exclusive discounts, early access to drops).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/LimitedEdition.tsx",
+          "frontend/src/pages/FestivalCombos.tsx",
+          "frontend/src/pages/FragranceQuiz.tsx",
+          "frontend/src/pages/Subscription.tsx",
+          "frontend/src/hooks/useSubscription.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/LimitedEdition.tsx",
+          "frontend/src/pages/FestivalCombos.tsx",
+          "frontend/src/pages/FragranceQuiz.tsx",
+          "frontend/src/pages/Subscription.tsx"
+        ]
+      },
+      {
+        "id": "REQ-12",
+        "summary": "Build the Admin Dashboard. Accessible only when logged in as the admin principal. Include pages for: (1) Product Management – table of all products with edit (price, stock, name, notes, category) and delete actions, plus an 'Add Product' form. (2) Order Tracking – filterable table of all orders with status update dropdown per order (Pending, Processing, Shipped, Delivered, Cancelled). (3) Inventory – table showing product name and current stock quantity, highlighted in amber when stock < 10.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/Admin.tsx",
+          "frontend/src/hooks/useAdminProducts.ts",
+          "frontend/src/hooks/useAdminOrders.ts",
+          "frontend/src/hooks/useInventory.ts",
+          "frontend/src/hooks/useIsCallerAdmin.ts",
+          "frontend/src/components/AccessDeniedScreen.tsx",
+          "frontend/src/components/ProductFormModal.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/Admin.tsx",
+          "frontend/src/components/AccessDeniedScreen.tsx",
+          "frontend/src/components/ProductFormModal.tsx"
+        ]
+      },
+      {
+        "id": "REQ-13",
+        "summary": "Apply the dark luxury visual theme consistently across all screens. Color palette: primary background #0A0A0A (near-black), surface cards #151515, gold accent #C9A84C, light gold/beige text #E8D5A3, deep brown secondary #3B2314. Typography: use a serif display font for headings (e.g. 'Playfair Display' loaded from Google Fonts) and a clean sans-serif (e.g. 'Inter') for body text. Animate page transitions with a subtle fade-in. Product cards should have a soft gold border glow on hover. All CTAs use a gold gradient button style. The layout must be mobile-first with a bottom navigation bar containing icons for: Home, Shop, Cart (with item count badge), Wishlist, Account.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/components/Layout.tsx",
+          "frontend/src/components/BottomNav.tsx",
+          "frontend/src/components/Header.tsx",
+          "frontend/src/components/LoginButton.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/components/Layout.tsx",
+          "frontend/src/components/BottomNav.tsx",
+          "frontend/src/components/Header.tsx",
+          "frontend/src/components/LoginButton.tsx"
+        ]
+      },
+      {
+        "id": "REQ-14",
+        "summary": "Render the generated static image assets (hero banner, product bottle images, and brand logo) from frontend/public/assets/generated throughout the app. Use the hero banner on the Home Screen, product bottle images on listing and detail pages, and the ZIRUCHI logo in the top navigation/header.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/utils/productImages.ts",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/utils/productImages.ts",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-2",
+        "summary": "Implement backend authentication and user account management. Allow users to register and log in using their Internet Identity principal. On first login, auto-create a User record. Expose update functions to update profile name, add/remove saved addresses, toggle wishlist items, and activate/deactivate subscription. Expose a query to retrieve the full user profile including order history, wishlist, loyalty point balance.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-3",
+        "summary": "Implement backend cart, checkout, coupon, and order logic. Expose functions to: add/remove/update quantity of items in a transient cart per user, apply a coupon code (validate against Coupon records, apply discount), place an order (deduct stock, create Order record, award loyalty points equal to 1 point per ₹10 spent, return order ID), and retrieve order details by ID. Support payment methods as an enum: UPI, DebitCard, CreditCard, NetBanking. Include at least 3 seeded coupon codes (e.g. ZIRUCHI10 for 10%, WELCOME15 for 15%, FESTIVE20 for 20%).",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-4",
+        "summary": "Implement backend review and rating logic. Allow authenticated users to submit a review (1–5 star rating + comment) for a product they have ordered. Expose queries to retrieve all reviews for a product (with average rating) and to check if the current user has already reviewed a product.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-5",
+        "summary": "Implement backend admin functions. Restrict these to a hardcoded admin principal. Expose admin-only update functions to: add a new product, update product fields (price, stock, name, category, notes, longevity, usageTags), delete a product, update order status (Pending → Processing → Shipped → Delivered → Cancelled), and view all orders with filters by status. Expose an admin query to get inventory summary (product name, current stock).",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-6",
+        "summary": "Build the Home Screen. Render a full-width hero banner with the tagline 'ZIRUCHI – A Signature That Speaks Without Words' and two CTA buttons: 'Shop Now' (navigates to product listing) and 'Explore Fragrances' (scrolls to collections). Below the hero, render four horizontal scrollable or grid collection sections: Best Sellers, Luxury Collection, Attars & Alcohol-Free, and New Launches. Each section shows product cards fetched from the backend filtered by collection tag. No phone number, email, or physical address must appear anywhere on this screen.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/Home.tsx",
+          "frontend/src/components/ProductCard.tsx",
+          "frontend/src/hooks/useProducts.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/Home.tsx",
+          "frontend/src/components/ProductCard.tsx"
+        ]
+      },
+      {
+        "id": "REQ-7",
+        "summary": "Build the Product Listing Screen. Display products in a premium two-column grid. Each product card shows: a perfume bottle image (use generated asset), product name, fragrance type badge, longevity indicator (e.g. '8 hrs'), price in ₹, and an 'Add to Cart' button. Include a top filter bar with tabs for: All, Best Sellers, Luxury, Attars, New Launches, Body Mist. Clicking a card navigates to the Product Detail page.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/Shop.tsx",
+          "frontend/src/hooks/useCart.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/Shop.tsx"
+        ]
+      },
+      {
+        "id": "REQ-8",
+        "summary": "Build the Product Detail Page. Show: large product bottle image, product name, fragrance type, longevity in hours, ideal usage tags (Daily / Party / Office / Gifting), fragrance notes breakdown (Top Notes, Heart Notes, Base Notes) displayed as styled pill tags, price in ₹, quantity stepper (+/−), 'Add to Cart' and 'Buy Now' buttons, and a reviews section showing star ratings, reviewer name, comment, and date. Include an 'Add to Wishlist' icon button in the header.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/ProductDetail.tsx",
+          "frontend/src/hooks/useReviews.ts",
+          "frontend/src/hooks/useWishlist.ts",
+          "frontend/src/components/QuantityStepper.tsx",
+          "frontend/src/components/ReviewCard.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/ProductDetail.tsx",
+          "frontend/src/components/QuantityStepper.tsx",
+          "frontend/src/components/ReviewCard.tsx"
+        ]
+      },
+      {
+        "id": "REQ-9",
+        "summary": "Build the Cart and Checkout flow. Cart screen shows: itemized list with product name, quantity, unit price, and line total in ₹; subtotal, discount, and grand total; a coupon code input field that calls backend to validate and apply discount; and a 'Proceed to Checkout' button. Checkout screen shows: delivery address selection from saved addresses or a new address form, payment method selector (UPI, Debit Card, Credit Card, Net Banking rendered as styled radio cards), order summary, and a 'Place Order' button. After placing the order, show an Order Confirmation screen with order ID, items summary, total paid, and estimated delivery message.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/Cart.tsx",
+          "frontend/src/pages/Checkout.tsx",
+          "frontend/src/pages/OrderConfirmation.tsx",
+          "frontend/src/hooks/useOrders.ts",
+          "frontend/src/hooks/useCoupons.ts",
+          "frontend/src/components/PaymentMethodSelector.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/Cart.tsx",
+          "frontend/src/pages/Checkout.tsx",
+          "frontend/src/pages/OrderConfirmation.tsx",
+          "frontend/src/components/PaymentMethodSelector.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/authorization/MixinAuthorization.mo",
+    "backend/authorization/access-control.mo",
+    "backend/main.mo",
+    "build-request.json",
+    "build-template/Dockerfile",
+    "build-template/LICENSE",
+    "build-template/README.md",
+    "build-template/deploy.sh",
+    "build-template/icp.yaml",
+    "build-template/package.json",
+    "build-template/pnpm-lock.yaml",
+    "build-template/pnpm-workspace.yaml",
+    "build-template/scripts/prune-unused-images.js",
+    "build-template/scripts/resize-images.js",
+    "build-template/src/backend/canister.yaml",
+    "build-template/src/backend/system-idl/aaaaa-aa.did",
+    "build-template/src/frontend/canister.yaml",
+    "build-template/src/frontend/components.json",
+    "build-template/src/frontend/env.json",
+    "build-template/src/frontend/eslint-rules/no-bigint-in-query-keys.js",
+    "build-template/src/frontend/eslint-rules/require-internet-identity-provider.js",
+    "build-template/src/frontend/eslint.config.js",
+    "build-template/src/frontend/package.json",
+    "build-template/src/frontend/postcss.config.js",
+    "build-template/src/frontend/src/components/ui/accordion.tsx",
+    "build-template/src/frontend/src/components/ui/alert-dialog.tsx",
+    "build-template/src/frontend/src/components/ui/alert.tsx",
+    "build-template/src/frontend/src/components/ui/aspect-ratio.tsx",
+    "build-template/src/frontend/src/components/ui/avatar.tsx",
+    "build-template/src/frontend/src/components/ui/badge.tsx",
+    "build-template/src/frontend/src/components/ui/breadcrumb.tsx",
+    "build-template/src/frontend/src/components/ui/button.tsx",
+    "build-template/src/frontend/src/components/ui/calendar.tsx",
+    "build-template/src/frontend/src/components/ui/card.tsx",
+    "build-template/src/frontend/src/components/ui/carousel.tsx",
+    "build-template/src/frontend/src/components/ui/chart.tsx",
+    "build-template/src/frontend/src/components/ui/checkbox.tsx",
+    "build-template/src/frontend/src/components/ui/collapsible.tsx",
+    "build-template/src/frontend/src/components/ui/command.tsx",
+    "build-template/src/frontend/src/components/ui/context-menu.tsx",
+    "build-template/src/frontend/src/components/ui/dialog.tsx",
+    "build-template/src/frontend/src/components/ui/drawer.tsx",
+    "build-template/src/frontend/src/components/ui/dropdown-menu.tsx",
+    "build-template/src/frontend/src/components/ui/form.tsx",
+    "build-template/src/frontend/src/components/ui/hover-card.tsx",
+    "build-template/src/frontend/src/components/ui/input-otp.tsx",
+    "build-template/src/frontend/src/components/ui/input.tsx",
+    "build-template/src/frontend/src/components/ui/label.tsx",
+    "build-template/src/frontend/src/components/ui/menubar.tsx",
+    "build-template/src/frontend/src/components/ui/navigation-menu.tsx",
+    "build-template/src/frontend/src/components/ui/pagination.tsx",
+    "build-template/src/frontend/src/components/ui/popover.tsx",
+    "build-template/src/frontend/src/components/ui/progress.tsx",
+    "build-template/src/frontend/src/components/ui/radio-group.tsx",
+    "build-template/src/frontend/src/components/ui/resizable.tsx",
+    "build-template/src/frontend/src/components/ui/scroll-area.tsx",
+    "build-template/src/frontend/src/components/ui/select.tsx",
+    "build-template/src/frontend/src/components/ui/separator.tsx",
+    "build-template/src/frontend/src/components/ui/sheet.tsx",
+    "build-template/src/frontend/src/components/ui/sidebar.tsx",
+    "build-template/src/frontend/src/components/ui/skeleton.tsx",
+    "build-template/src/frontend/src/components/ui/slider.tsx",
+    "build-template/src/frontend/src/components/ui/sonner.tsx",
+    "build-template/src/frontend/src/components/ui/switch.tsx",
+    "build-template/src/frontend/src/components/ui/table.tsx",
+    "build-template/src/frontend/src/components/ui/tabs.tsx",
+    "build-template/src/frontend/src/components/ui/textarea.tsx",
+    "build-template/src/frontend/src/components/ui/toggle-group.tsx",
+    "build-template/src/frontend/src/components/ui/toggle.tsx",
+    "build-template/src/frontend/src/components/ui/tooltip.tsx",
+    "build-template/src/frontend/src/hooks/use-mobile.tsx",
+    "build-template/src/frontend/src/lib/utils.ts",
+    "build-template/src/frontend/tsconfig.json",
+    "build-template/src/frontend/vite.config.js",
+    "build-template/tsconfig.json",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/public/assets/generated/divider-gold.dim_800x40.png",
+    "frontend/public/assets/generated/hero-banner.dim_1200x600.png",
+    "frontend/public/assets/generated/product-attar.dim_600x600.png",
+    "frontend/public/assets/generated/product-bodymist.dim_600x600.png",
+    "frontend/public/assets/generated/product-combo.dim_600x600.png",
+    "frontend/public/assets/generated/product-edp.dim_600x600.png",
+    "frontend/public/assets/generated/product-edt.dim_600x600.png",
+    "frontend/public/assets/generated/ziruchi-logo.dim_400x120.png",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/AccessDeniedScreen.tsx",
+    "frontend/src/components/BottomNav.tsx",
+    "frontend/src/components/Header.tsx",
+    "frontend/src/components/Layout.tsx",
+    "frontend/src/components/LoginButton.tsx",
+    "frontend/src/components/OrderHistoryItem.tsx",
+    "frontend/src/components/PaymentMethodSelector.tsx",
+    "frontend/src/components/ProductCard.tsx",
+    "frontend/src/components/ProductFormModal.tsx",
+    "frontend/src/components/ProfileSetupModal.tsx",
+    "frontend/src/components/QuantityStepper.tsx",
+    "frontend/src/components/ReviewCard.tsx",
+    "frontend/src/config.ts",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/Account.tsx",
+    "frontend/src/pages/Admin.tsx",
+    "frontend/src/pages/Cart.tsx",
+    "frontend/src/pages/Checkout.tsx",
+    "frontend/src/pages/FestivalCombos.tsx",
+    "frontend/src/pages/FragranceQuiz.tsx",
+    "frontend/src/pages/Home.tsx",
+    "frontend/src/pages/LimitedEdition.tsx",
+    "frontend/src/pages/OrderConfirmation.tsx",
+    "frontend/src/pages/ProductDetail.tsx",
+    "frontend/src/pages/Shop.tsx",
+    "frontend/src/pages/Subscription.tsx",
+    "frontend/src/ui-summary.json",
+    "frontend/src/utils/StorageClient.ts",
+    "frontend/src/utils/productImages.ts",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

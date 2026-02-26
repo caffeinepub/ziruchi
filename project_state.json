@@ -1,0 +1,175 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "ZIRUCHI is a premium Indian perfume brand mobile app with a dark luxury theme (black, gold, beige, deep brown). The app targets Indian consumers aged 18–45 and includes product browsing, cart, checkout, user accounts, UPI/card payments, reviews, and order tracking. All pricing is in Indian Rupees (₹). No contact details (phone/email/address) are shown anywhere in the app.",
+  "architectural_notes": [
+    "Dark luxury theme: black, gold, beige, deep brown color palette with smooth animations and premium transitions",
+    "All pricing must use Indian Rupees (₹); no phone number, email, or physical address anywhere in the app",
+    "Secure authentication required; scalable frontend + backend architecture targeting Android & iOS"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- ZIRUCHI brand logo — elegant gold serif wordmark on transparent background (ziruchi-logo.dim_400x120.png)\n- Hero banner — dark atmospheric perfume bottle on black surface with gold light rays and bokeh (hero-banner.dim_1200x600.png)\n- Perfume bottle product image — sleek dark glass EDP bottle with gold cap on black marble surface (product-edp.dim_600x600.png)\n- Perfume bottle product image — elegant frosted glass EDT bottle with silver-gold detailing on dark background (product-edt.dim_600x600.png)\n- Perfume bottle product image — ornate crystal attar bottle with gold filigree stopper on dark velvet (product-attar.dim_600x600.png)\n- Perfume bottle product image — minimalist slim body mist bottle with gold label on charcoal background (product-bodymist.dim_600x600.png)\n- Perfume product image — luxury gift combo set with two dark bottles and gold ribbon on black background (product-combo.dim_600x600.png)\n- Decorative section divider — thin gold ornamental line with central diamond motif on transparent background (divider-gold.dim_800x40.png)",
+  "existing_features": [
+    {
+      "id": "feature-build-the-home-screen-render-a-full-width-hero-banner-with-the-tagline-ziruchi-a-signature-that-speaks-without-words-and-two-cta-buttons-shop-now-navigates-to-product-listing-and-explore-fragrances-scrolls-to-collections-below-the-hero-render-four-horizontal-scrollable-or-grid-collection-sections-best-sellers-luxury-collection-attars-alcohol-free-and-new-launches-each-section-shows-product-cards-fetched-from-the-backend-filtered-by-collection-tag-no-phone-number-email-or-physical-address-must-appear-anywhere-on-this-screen",
+      "title": "Build the Home Screen. Render a full-width hero banner with the tagline 'ZIRUCHI – A Signature That Speaks Without Words' and two CTA buttons: 'Shop Now' (navigates to product listing) and 'Explore Fragrances' (scrolls to collections). Below the hero, render four horizontal scrollable or grid collection sections: Best Sellers, Luxury Collection, Attars & Alcohol-Free, and New Launches. Each section shows product cards fetched from the backend filtered by collection tag. No phone number, email, or physical address must appear anywhere on this screen.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-product-listing-screen-display-products-in-a-premium-two-column-grid-each-product-card-shows-a-perfume-bottle-image-use-generated-asset-product-name-fragrance-type-badge-longevity-indicator-e-g-8-hrs-price-in-and-an-add-to-cart-button-include-a-top-filter-bar-with-tabs-for-all-best-sellers-luxury-attars-new-launches-body-mist-clicking-a-card-navigates-to-the-product-detail-page",
+      "title": "Build the Product Listing Screen. Display products in a premium two-column grid. Each product card shows: a perfume bottle image (use generated asset), product name, fragrance type badge, longevity indicator (e.g. '8 hrs'), price in ₹, and an 'Add to Cart' button. Include a top filter bar with tabs for: All, Best Sellers, Luxury, Attars, New Launches, Body Mist. Clicking a card navigates to the Product Detail page.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-product-detail-page-show-large-product-bottle-image-product-name-fragrance-type-longevity-in-hours-ideal-usage-tags-daily-party-office-gifting-fragrance-notes-breakdown-top-notes-heart-notes-base-notes-displayed-as-styled-pill-tags-price-in-quantity-stepper-add-to-cart-and-buy-now-buttons-and-a-reviews-section-showing-star-ratings-reviewer-name-comment-and-date-include-an-add-to-wishlist-icon-button-in-the-header",
+      "title": "Build the Product Detail Page. Show: large product bottle image, product name, fragrance type, longevity in hours, ideal usage tags (Daily / Party / Office / Gifting), fragrance notes breakdown (Top Notes, Heart Notes, Base Notes) displayed as styled pill tags, price in ₹, quantity stepper (+/−), 'Add to Cart' and 'Buy Now' buttons, and a reviews section showing star ratings, reviewer name, comment, and date. Include an 'Add to Wishlist' icon button in the header.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-cart-and-checkout-flow-cart-screen-shows-itemized-list-with-product-name-quantity-unit-price-and-line-total-in-subtotal-discount-and-grand-total-a-coupon-code-input-field-that-calls-backend-to-validate-and-apply-discount-and-a-proceed-to-checkout-button-checkout-screen-shows-delivery-address-selection-from-saved-addresses-or-a-new-address-form-payment-method-selector-upi-debit-card-credit-card-net-banking-rendered-as-styled-radio-cards-order-summary-and-a-place-order-button-after-placing-the-order-show-an-order-confirmation-screen-with-order-id-items-summary-total-paid-and-estimated-delivery-message",
+      "title": "Build the Cart and Checkout flow. Cart screen shows: itemized list with product name, quantity, unit price, and line total in ₹; subtotal, discount, and grand total; a coupon code input field that calls backend to validate and apply discount; and a 'Proceed to Checkout' button. Checkout screen shows: delivery address selection from saved addresses or a new address form, payment method selector (UPI, Debit Card, Credit Card, Net Banking rendered as styled radio cards), order summary, and a 'Place Order' button. After placing the order, show an Order Confirmation screen with order ID, items summary, total paid, and estimated delivery message.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-user-account-section-include-login-register-screen-using-internet-identity-via-the-existing-useinternetidentity-hook-after-login-show-an-account-dashboard-with-tabs-or-sections-for-profile-name-edit-form-order-history-list-of-past-orders-with-status-badge-and-expandable-detail-wishlist-grid-of-wishlisted-products-with-remove-and-add-to-cart-actions-saved-addresses-list-with-add-edit-delete-and-loyalty-points-balance-with-a-progress-indicator-toward-the-next-reward-tier",
+      "title": "Build the User Account section. Include: Login/Register screen using Internet Identity (via the existing useInternetIdentity hook). After login, show an Account Dashboard with tabs or sections for: Profile (name, edit form), Order History (list of past orders with status badge and expandable detail), Wishlist (grid of wishlisted products with remove and Add to Cart actions), Saved Addresses (list with add/edit/delete), and Loyalty Points balance with a progress indicator toward the next reward tier.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-special-features-screens-1-limited-edition-drops-a-dedicated-section-page-showing-products-flagged-as-islimitededition-with-a-countdown-style-badge-and-urgency-copy-2-festival-combo-packs-a-section-page-showing-combo-pack-products-with-festival-theme-styling-3-fragrance-recommendation-quiz-a-multi-step-quiz-4-5-questions-about-mood-occasion-preferred-intensity-preferred-note-family-that-maps-answers-to-a-recommended-product-from-the-catalog-and-shows-a-your-signature-scent-result-card-4-subscription-delivery-a-subscription-page-where-users-can-activate-or-cancel-monthly-perfume-subscription-showing-benefits-exclusive-discounts-early-access-to-drops",
+      "title": "Build the Special Features screens. (1) Limited Edition Drops: a dedicated section/page showing products flagged as isLimitedEdition with a countdown-style badge and urgency copy. (2) Festival Combo Packs: a section/page showing combo pack products with festival theme styling. (3) Fragrance Recommendation Quiz: a multi-step quiz (4–5 questions about mood, occasion, preferred intensity, preferred note family) that maps answers to a recommended product from the catalog and shows a 'Your Signature Scent' result card. (4) Subscription Delivery: a subscription page where users can activate or cancel monthly perfume subscription, showing benefits (exclusive discounts, early access to drops).",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-admin-dashboard-accessible-only-when-logged-in-as-the-admin-principal-include-pages-for-1-product-management-table-of-all-products-with-edit-price-stock-name-notes-category-and-delete-actions-plus-an-add-product-form-2-order-tracking-filterable-table-of-all-orders-with-status-update-dropdown-per-order-pending-processing-shipped-delivered-cancelled-3-inventory-table-showing-product-name-and-current-stock-quantity-highlighted-in-amber-when-stock-10",
+      "title": "Build the Admin Dashboard. Accessible only when logged in as the admin principal. Include pages for: (1) Product Management – table of all products with edit (price, stock, name, notes, category) and delete actions, plus an 'Add Product' form. (2) Order Tracking – filterable table of all orders with status update dropdown per order (Pending, Processing, Shipped, Delivered, Cancelled). (3) Inventory – table showing product name and current stock quantity, highlighted in amber when stock < 10.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-the-dark-luxury-visual-theme-consistently-across-all-screens-color-palette-primary-background-0a0a0a-near-black-surface-cards-151515-gold-accent-c9a84c-light-gold-beige-text-e8d5a3-deep-brown-secondary-3b2314-typography-use-a-serif-display-font-for-headings-e-g-playfair-display-loaded-from-google-fonts-and-a-clean-sans-serif-e-g-inter-for-body-text-animate-page-transitions-with-a-subtle-fade-in-product-cards-should-have-a-soft-gold-border-glow-on-hover-all-ctas-use-a-gold-gradient-button-style-the-layout-must-be-mobile-first-with-a-bottom-navigation-bar-containing-icons-for-home-shop-cart-with-item-count-badge-wishlist-account",
+      "title": "Apply the dark luxury visual theme consistently across all screens. Color palette: primary background #0A0A0A (near-black), surface cards #151515, gold accent #C9A84C, light gold/beige text #E8D5A3, deep brown secondary #3B2314. Typography: use a serif display font for headings (e.g. 'Playfair Display' loaded from Google Fonts) and a clean sans-serif (e.g. 'Inter') for body text. Animate page transitions with a subtle fade-in. Product cards should have a soft gold border glow on hover. All CTAs use a gold gradient button style. The layout must be mobile-first with a bottom navigation bar containing icons for: Home, Shop, Cart (with item count badge), Wishlist, Account.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-render-the-generated-static-image-assets-hero-banner-product-bottle-images-and-brand-logo-from-frontend-public-assets-generated-throughout-the-app-use-the-hero-banner-on-the-home-screen-product-bottle-images-on-listing-and-detail-pages-and-the-ziruchi-logo-in-the-top-navigation-header",
+      "title": "Render the generated static image assets (hero banner, product bottle images, and brand logo) from frontend/public/assets/generated throughout the app. Use the hero banner on the Home Screen, product bottle images on listing and detail pages, and the ZIRUCHI logo in the top navigation/header.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Home screen with hero banner, featured collections (Best Sellers, Luxury, Attars, New Launches) and CTA buttons",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Product listing screen with premium grid layout showing bottle image, name, fragrance type, longevity, price in ₹, and Add to Cart",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Product detail page with fragrance notes, longevity, ideal usage, quantity selector, reviews & ratings, Add to Cart and Buy Now",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Cart & checkout with coupon/discount logic, UPI/Debit/Credit/Net Banking payment options, and order confirmation screen",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "User account section: sign up/login, order history, wishlist, saved addresses, profile management",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Special features: limited edition drops, festival combo packs, personalized fragrance recommendation quiz, loyalty points & rewards, subscription-based delivery",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Admin dashboard for product management, order tracking, pricing & inventory",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Implement the backend data models and actor for the ZIRUCHI app. Define stable types for: Product (id, name, category, fragranceType, longevity, usageTags, topNotes, heartNotes, baseNotes, price in Nat representing paise, stock, isLimitedEdition, isFeaturedCollection), Order (id, userId, items, totalAmount, couponApplied, discountAmount, paymentMethod, status, createdAt), Review (id, productId, userId, rating 1–5, comment, createdAt), User (id, principal, name, email, savedAddresses, wishlist, loyaltyPoints, subscriptionActive), Coupon (code, discountPercent, expiryTimestamp). Seed the backend with at least 12 sample products spanning the categories: Eau de Parfum (₹999), Eau de Toilette (₹699), Luxury Attar (₹1,299), Body Mist (₹499), Premium Combo Pack (₹1,999). Expose query and update functions for all CRUD operations on these types.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Implement backend authentication and user account management. Allow users to register and log in using their Internet Identity principal. On first login, auto-create a User record. Expose update functions to update profile name, add/remove saved addresses, toggle wishlist items, and activate/deactivate subscription. Expose a query to retrieve the full user profile including order history, wishlist, loyalty point balance.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Implement backend cart, checkout, coupon, and order logic. Expose functions to: add/remove/update quantity of items in a transient cart per user, apply a coupon code (validate against Coupon records, apply discount), place an order (deduct stock, create Order record, award loyalty points equal to 1 point per ₹10 spent, return order ID), and retrieve order details by ID. Support payment methods as an enum: UPI, DebitCard, CreditCard, NetBanking. Include at least 3 seeded coupon codes (e.g. ZIRUCHI10 for 10%, WELCOME15 for 15%, FESTIVE20 for 20%).",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Implement backend review and rating logic. Allow authenticated users to submit a review (1–5 star rating + comment) for a product they have ordered. Expose queries to retrieve all reviews for a product (with average rating) and to check if the current user has already reviewed a product.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Implement backend admin functions. Restrict these to a hardcoded admin principal. Expose admin-only update functions to: add a new product, update product fields (price, stock, name, category, notes, longevity, usageTags), delete a product, update order status (Pending → Processing → Shipped → Delivered → Cancelled), and view all orders with filters by status. Expose an admin query to get inventory summary (product name, current stock).",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "ZIRUCHI",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

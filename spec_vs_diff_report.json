@@ -1,0 +1,94 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-26T17:43:36.687Z",
+  "summary": "The diff implements a comprehensive ZIRUCHI perfume app with backend (Motoko) and frontend (React/TypeScript) components. Most requirements appear to be implemented based on the file structure and code visible. However, due to truncation of 19 added files, several frontend pages and backend functions cannot be fully verified. Key observations: backend data models, seeding, and CRUD are present; frontend routing covers all required pages; theming, fonts, and bottom nav are implemented. Some specific acceptance criteria cannot be confirmed due to missing diff content.",
+  "missing_requirements": [
+    {
+      "requirement": "Backend User type must include 'email' field as specified in REQ-1 stable type definition",
+      "reason": "The User type in backend/main.mo visible in the diff does not include an email field — it has id, principal, name, savedAddresses, wishlist, loyaltyPoints, subscriptionActive, createdAt — but email is absent",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "requirement": "REQ-2: Expose a query to retrieve the full user profile including order history",
+      "reason": "The UserProfile type visible in backend/main.mo does not include order history — it only has name, savedAddresses, wishlist, loyaltyPoints, subscriptionActive. Order history inclusion in profile query cannot be confirmed from the truncated diff",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "requirement": "REQ-4: Reviews can only be submitted by a user who has ordered the product",
+      "reason": "The backend/main.mo is truncated and the review submission logic enforcing purchase-verification constraint cannot be confirmed",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "requirement": "REQ-14: Decorative gold divider asset (divider-gold.dim_800x40.png) rendered in the app",
+      "reason": "No evidence in the visible diff that the decorative divider image is used anywhere in the app screens",
+      "evidence": []
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "ProfileSetupModal — a modal dialog prompting new users to enter their name on first login as an onboarding step",
+      "reason": "The build request does not specify a dedicated profile setup modal; it only requires auto-creation of a User record on first login and profile editing in the Account dashboard",
+      "evidence": [
+        "frontend/src/components/ProfileSetupModal.tsx",
+        "frontend/src/pages/Account.tsx"
+      ]
+    },
+    {
+      "description": "Backend initialization gated behind an admin-only initialize() function requiring a caffeineAdminToken secret URL parameter",
+      "reason": "The build request specifies the backend should be seeded after deploy with no mention of a token-gated initialization pattern or caffeineAdminToken parameter",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useActor.ts"
+      ]
+    }
+  ],
+  "confidence": 0.52,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/AccessDeniedScreen.tsx",
+    "frontend/src/components/BottomNav.tsx",
+    "frontend/src/components/Header.tsx",
+    "frontend/src/components/Layout.tsx",
+    "frontend/src/components/LoginButton.tsx",
+    "frontend/src/components/OrderHistoryItem.tsx",
+    "frontend/src/components/PaymentMethodSelector.tsx",
+    "frontend/src/components/ProductCard.tsx",
+    "frontend/src/components/ProductFormModal.tsx",
+    "frontend/src/components/ProfileSetupModal.tsx",
+    "frontend/src/components/QuantityStepper.tsx",
+    "frontend/src/components/ReviewCard.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/Account.tsx",
+    "frontend/src/pages/Admin.tsx",
+    "frontend/src/pages/Cart.tsx",
+    "frontend/src/pages/Checkout.tsx",
+    "frontend/src/pages/FestivalCombos.tsx",
+    "frontend/src/pages/FragranceQuiz.tsx",
+    "frontend/src/pages/Home.tsx",
+    "frontend/src/pages/LimitedEdition.tsx",
+    "frontend/src/pages/OrderConfirmation.tsx",
+    "frontend/src/pages/ProductDetail.tsx",
+    "frontend/src/pages/Shop.tsx",
+    "frontend/src/pages/Subscription.tsx",
+    "frontend/src/utils/productImages.ts",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}
